@@ -30,43 +30,26 @@ When you run several coding agents at once, each in its own worktree, it gets ha
 curl -fsSL https://raw.githubusercontent.com/kavinvenkatachalam/devdeck/main/install.sh | sh
 ```
 
-This installs devdeck with Homebrew, starts it, and opens the devdeck app. The dashboard is also at <http://localhost:4317>.
-
-To start devdeck whenever you log in:
-
-```bash
-devdeck autostart on
-```
+That's it: this installs devdeck, starts it, and opens the devdeck app. Everything else happens in the app.
 
 ## Getting started
 
-1. Open devdeck and create a session: pick a folder, or create a new worktree from a repo.
+1. In the app, create a session: pick a folder, or create a new worktree from a repo.
 2. Run `claude` or `codex` in the session's terminal. Its status dot shows up in the sidebar.
-3. For exact status dots, add the Claude Code hooks. Run `devdeck hooks` and merge what it prints into `~/.claude/settings.json`, then restart Claude. Without the hooks, devdeck reads the status off the screen.
-4. For your phone, open **Settings → Phone access** and follow the steps. devdeck prints the phone address when it starts.
+3. For your phone, open **Settings → Phone access** and follow the steps.
 
-## Commands
+Updates show up as *Update* in the sidebar and *Restart to Update* in the app menu. Your terminals keep running through updates and restarts.
 
-| Command | What it does |
-|---|---|
-| `devdeck` | Start in the background (if not running) and print the URLs |
-| `devdeck stop` / `restart` / `status` / `logs` / `open` | Manage the running server |
-| `devdeck run` | Run in the foreground |
-| `devdeck autostart on \| off \| status` | Start devdeck when you log in |
-| `devdeck hooks` | Print the Claude Code hooks for exact status dots |
-| `devdeck version` / `update` | Show the version, or update devdeck and the app through Homebrew |
-| `devdeck desktop install \| update \| status \| uninstall` | Manage the Mac app in `/Applications` |
+### Optional
 
-Your terminals keep running when devdeck stops, updates or restarts.
+- **Start at login**: run `devdeck autostart on` once.
+- **Exact status dots**: devdeck reads Claude's status off the screen. For exact dots, run `devdeck hooks`, merge what it prints into `~/.claude/settings.json`, and restart Claude.
 
-## Updating and uninstalling
+## Uninstall
 
-- **Update**: click *Update* in the sidebar or *Restart to Update* in the app menu when a new version is out, or run `devdeck update`.
-- **Uninstall**:
-
-  ```bash
-  devdeck autostart off; devdeck stop; devdeck desktop uninstall; brew uninstall devdeck
-  ```
+```bash
+devdeck autostart off; devdeck stop; devdeck desktop uninstall; brew uninstall devdeck
+```
 
 ## Where things live
 
@@ -87,7 +70,7 @@ devdeck                                         # http://localhost:4317
 npm run check && npm test                       # type-check and tests
 ```
 
-To try a checkout next to your running devdeck, start it on another port: `PORT=4318 devdeck run`.
+`devdeck help` lists the other commands (stop, restart, logs, and so on). To try a checkout next to your running devdeck, start it on another port: `PORT=4318 devdeck run`.
 
 | Folder | What's in it |
 |---|---|
